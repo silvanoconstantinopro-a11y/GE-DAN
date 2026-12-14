@@ -1,0 +1,46 @@
+{
+  "name": "sige-dan",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "SIGE-DAN - Sistema Integrado de Gestão Escolar (Escola Dr. António Agostinho Neto)",
+  "engines": {
+    "node": "22.x"
+  },
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n api,web \"npm run dev -w backend\" \"npm run dev -w frontend\"",
+    "build": "node database/preparar.mjs && npm run build -w frontend",
+    "start": "tsx backend/src/servidor.ts",
+    "db:migrate": "node database/migrate.mjs",
+    "db:seed": "node database/seed.mjs",
+    "db:demo": "node database/demo.mjs",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p frontend/tsconfig.json",
+    "test": "node --import tsx --test --test-concurrency=1 backend/tests/*.test.ts"
+  },
+  "dependencies": {
+    "@vercel/functions": "^4.0.0",
+    "bcryptjs": "^3.0.3",
+    "exceljs": "^4.4.0",
+    "express": "^5.3.0",
+    "helmet": "^9.0.0",
+    "pdf-lib": "^1.17.1",
+    "pg": "^8.23.1",
+    "tsx": "^4.23.16",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^22.20.8",
+    "@types/pg": "^8.23.1",
+    "concurrently": "^10.1.0",
+    "typescript": "~5.9.3"
+  },
+  "overrides": {
+    "unzipper": "0.12.5",
+    "uuid": "11.1.1"
+  }
+}
